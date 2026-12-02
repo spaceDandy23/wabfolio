@@ -12,7 +12,6 @@ import { placement, performance, theme } from '../../config/environment'
 import { safeUrl, type Project } from '../../data/projects'
 import { ModelSlot } from '../objects/ModelSlot'
 import { SurfaceDetails } from './SurfaceDetails'
-import { Character } from '../objects/Character'
 
 function Floor() {
   const mesh = useRef<InstancedMesh>(null)
@@ -71,7 +70,6 @@ function WritingArea() {
   return <group position={placement.writing}>
     <ModelSlot name="writingDesk"><Desk /></ModelSlot>
     <group position={[0.15, 0, 1.15]} rotation={[0, -0.18, 0]}><Chair /></group>
-    <group position={[0.15, 0, 1.15]}><Character /></group>
     <group position={[-1.1, 1.58, -0.25]}><DeskLamp /></group>
     <group position={[0.2, 1.58, 0.1]} rotation={[0, -0.12, 0]}><Notebook /></group>
     <group position={[1.1, 1.6, -0.05]}><Books count={3} /></group>
@@ -92,7 +90,6 @@ function ProductionArea() {
     <group position={[1.45, 1.63, 0.2]}><Headphones /></group>
     <group position={[-1.55, 1.56, 0.2]} rotation={[0, -0.3, 0]}><Camera /></group>
     <group position={[0, 0, 1.25]} rotation={[0, 0.18, 0]}><Chair /></group>
-    <group position={[0, 0, 1.25]}><Character /></group>
     <group position={[2.6, 0, -2]}><StudioLight softbox /></group>
     <Box material="charcoal" position={[1.1, 0.5, 0]} scale={[0.4, 0.9, 0.65]} />
   </group>
@@ -118,7 +115,6 @@ function ScreeningGallery({ project, onProject }: { project?: Project; onProject
     <group position={[1.05, 4.65, -2.68]} rotation={[0, 0, 0.06]}><PictureFrame src={assets.artwork.typography} width={0.82} height={0.82} /></group>
     <Box rounded material="rose" position={[0, 0.6, 2.15]} scale={[2.65, 0.48, 0.9]} />
     <Box rounded material="rose" position={[0, 1.05, 2.5]} scale={[2.65, 0.7, 0.25]} />
-    <group position={[0, 0, 1.92]}><Character /></group>
     {[-1.05, 1.05].map(x => <Box key={x} material="darkWood" position={[x, 0.22, 2.15]} scale={[0.08, 0.4, 0.65]} />)}
     <Cylinder material="wood" position={[0, 0.45, 0.65]} scale={[0.65, 0.1, 0.65]} />
     <Cylinder material="darkWood" position={[0, 0.23, 0.65]} scale={[0.11, 0.45, 0.11]} />
@@ -131,7 +127,6 @@ function ClosingArea({ progress }: { progress: MutableRefObject<number> }) {
   return <group position={placement.closing}>
     <ModelSlot name="directorDesk"><Desk width={3.1} /></ModelSlot>
     <group position={[0, 0, 1.15]}><Chair director /></group>
-    <group position={[0, 0, 1.15]}><Character /></group>
     <group position={[-1, 1.58, -0.3]}><DeskLamp /></group>
     <group position={[0, 1.57, 0.1]}><Notebook /></group>
     <group position={[0.9, 1.55, -0.1]}><Clapperboard progress={progress} /></group>
