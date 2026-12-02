@@ -69,12 +69,12 @@ h1 > span:not(.title-star) { color: var(--color-wine); }
 .intro-copy > .button { margin-top: 28px; }
 .button-outline { border-color: #ac9990; color: #56423e; }
 .button-outline:hover { background: #e8ded4; }
-.studio-caption { position: absolute; top: 75%; right: 6%; display: flex; align-items: center; gap: 14px; color: #67534c; }
+.studio-caption { position: absolute; top: 75%; right: 6%; display: flex; align-items: center; gap: 14px; color: #67534c; padding: 14px 18px; background: color-mix(in srgb, var(--color-paper) 94%, transparent); border: 1px solid #6c514126; border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 12px 32px #362b2414; }
 .studio-caption > div { font-size: 12px; letter-spacing: 2.2px; }
 .studio-caption span:not(.caption-cross) { display: block; font-size: 13px; letter-spacing: 0; margin-top: 7px; color: #6e625c; }
 .caption-cross { font-size: 24px; font-weight: 400; color: #927e74; }
 .intro-bottom { position: absolute; bottom: 96px; left: 6%; right: 6%; padding-top: 25px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.intro-bottom > p { font-family: var(--font-display); font-size: 17px; color: #78675c; }
+.intro-bottom > p { font-family: var(--font-display); font-size: 17px; color: #78675c; padding: 8px 12px; background: color-mix(in srgb, var(--color-paper) 94%, transparent); border: 1px solid #6c514126; border-radius: 6px; backdrop-filter: blur(8px); }
 .scroll-cue { display: inline-flex; gap: 13px; align-items: center; font-size: 13px; letter-spacing: 0.5px; color: #716259; }
 .scroll-mouse { height: 25px; width: 15px; border: 1px solid #a69183; border-radius: 10px; display: grid; justify-content: center; padding-top: 5px; }
 .scroll-mouse > span { width: 2px; height: 5px; border-radius: 3px; background: #86685a; animation: scroll-hint 2s infinite; }
@@ -94,7 +94,7 @@ h2 { font-family: var(--font-display); font-size: clamp(45px, 4.6vw, 74px); font
 .education p span { color: #847468; }
 .honor { display: inline-block; margin: 14px 0 4px; padding: 5px 11px; border: 1px solid #b5998c; color: var(--color-wine); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
 .education .education-honors { font-size: 13px!important; }
-.scene-note { position: absolute; right: 6%; bottom: 13%; width: 220px; font-family: var(--font-display); font-size: 22px; line-height: 1.4; color: #6c5146; }
+.scene-note { position: absolute; right: 6%; bottom: 13%; width: 220px; padding: 16px 18px; font-family: var(--font-display); font-size: 22px; line-height: 1.4; color: #6c5146; background: color-mix(in srgb, var(--color-paper) 94%, transparent); border: 1px solid #6c514126; border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 12px 32px #362b2414; }
 .scene-note > span { display: block; width: 28px; height: 1px; background: #a89080; margin-bottom: 16px; }
 .experience { padding-bottom: 130px; }
 .timeline { margin-top: 38px; border-left: 1px solid #b7a498; padding-left: 25px; }
