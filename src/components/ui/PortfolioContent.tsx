@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Aperture, Camera, Clapperboard, Download, Film, Frame, GraduationCap, Grid2X2, Mail, PenLine } from 'lucide-react'
+import { Aperture, Camera, ChevronLeft, ChevronRight, Clapperboard, Download, Film, Frame, GraduationCap, Grid2X2, Mail, PenLine } from 'lucide-react'
 import { portfolio } from '../../data/portfolio'
 import { experience } from '../../data/experience'
 import { creativeTools, skillGroups } from '../../data/skills'
@@ -75,17 +75,22 @@ function SkillsScene() {
 
 function GalleryScene({ projects, onProject }: { projects: Project[]; onProject: (project: Project) => void }) {
   const [category, setCategory] = useState<string>('All work')
+  const [page, setPage] = useState(1)
   const filtered = projects.filter(p => category === 'All work' || p.category === category)
+  const pageSize = 8
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pagedProjects = filtered.slice((page - 1) * pageSize, page * pageSize)
   return <section id="work" className="chapter work" aria-labelledby="work-title">
     <div className="section-copy">
       <SectionLabel>The screening room</SectionLabel>
       <h2 id="work-title">Made with intent.<br /><em>Meant to be felt.</em></h2>
       <p className="section-intro">Stories on screen. Moments in focus. Words that stay.</p>
       {projects.length > 0 ? <>
-        <div className="project-filters" role="group" aria-label="Filter projects">{categories.filter(c => c === 'All work' || projects.some(p => p.category === c)).map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}</div>
-        <div className="project-grid">{filtered.map(project => <button key={project.id} className="project-card" onClick={() => onProject(project)}>
-          <img src={safeUrl(project.thumbnail)} alt={project.thumbnailAlt ?? project.title} loading="lazy" /><span className="eyebrow">{project.category}{project.demonstration && ' · Demo'}</span><h3>{project.title}</h3><span className="project-open">View story <Film size={16} /></span>
+        <div className="project-filters" role="group" aria-label="Filter projects">{categories.filter(c => c === 'All work' || projects.some(p => p.category === c)).map(c => <button key={c} aria-pressed={category === c} onClick={() => { setCategory(c); setPage(1) }}>{c}</button>)}</div>
+        <div className="project-grid">{pagedProjects.map(project => <button key={project.id} className="project-card" onClick={() => onProject(project)}>
+          <span className="project-card-preview" aria-hidden="true"><Film size={28} strokeWidth={1.2} /><span>WATCH FILM</span></span><span className="eyebrow">{project.category}{project.demonstration && ' · Demo'}</span><h3>{project.title}</h3><span className="project-open">Watch story <Film size={16} /></span>
         </button>)}</div>
+        {pageCount > 1 && <nav className="project-pagination" aria-label="Project pages"><button aria-label="Previous page" onClick={() => setPage(current => Math.max(1, current - 1))} disabled={page === 1}><ChevronLeft size={16} /></button><span>Page {page} of {pageCount}</span><button aria-label="Next page" onClick={() => setPage(current => Math.min(pageCount, current + 1))} disabled={page === pageCount}><ChevronRight size={16} /></button></nav>}
       </> : <div className="gallery-empty"><div className="empty-frame"><Clapperboard size={35} strokeWidth={1} aria-hidden="true" /></div><p className="eyebrow">A collection in the making</p><h3>Good stories are worth the wait.</h3><p>A selection of work will be shared here soon.<br />In the meantime, let’s talk about what we could create.</p><a className="text-link" href={`mailto:${portfolio.email}`}>Get in touch <Mail size={15} /></a></div>}
       <p className="gallery-categories">Film & video <span>/</span> Photography <span>/</span> Words <span>/</span> Digital stories</p>
     </div>
