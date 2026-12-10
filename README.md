@@ -97,7 +97,7 @@ Put licensed assets in `public/projects/` and add a `Project` to `src/data/proje
 
 Use `status: 'draft'` to omit an item from the portfolio. Source files are public application inputs; keep private editorial notes elsewhere. Supported categories are video productions, photography, written works, social media campaigns, creative direction, and event coverage. A card opens a keyboard-accessible dialog. The gallery screen opens the first published project, and additional projects have individual cards. Videos have controls, no autoplay, and `preload="none"`. Only local root-relative or HTTPS asset/project URLs are accepted.
 
-There are currently **no published projects**. The screening room deliberately shows an honest empty state. `npm run dev` with `?preview=1#work` enables clearly labeled illustrative data for testing the modal. The development fixture and this query-string behavior are removed from production builds; they cannot publish a demonstration project. Procedural studio artwork is interface decoration, not a claim about Khayla's work.
+The screening room displays entries marked `published` in `src/data/projects.ts`; entries marked `draft` stay hidden. `npm run dev` with `?preview=1#work` adds clearly labeled illustrative data for testing the modal. The development fixture and this query-string behavior are removed from production builds; they cannot publish a demonstration project. Procedural studio artwork is interface decoration, not a claim about Khayla's work.
 
 ## Replace a procedural object
 

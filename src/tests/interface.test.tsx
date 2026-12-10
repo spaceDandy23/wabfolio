@@ -32,6 +32,18 @@ describe('project detail dialog', () => {
     expect(document.querySelector('video')).not.toHaveAttribute('autoplay')
     expect(document.querySelector('video')).toHaveAttribute('preload', 'none')
   })
+  it.each([
+    ['Google Drive', 'https://drive.google.com/file/d/abc_123/view', 'Video player: Embed test', 'https://drive.google.com/file/d/abc_123/preview'],
+    ['Facebook reel', 'https://www.facebook.com/reel/123456', 'Facebook video player: Embed test', 'https://www.facebook.com/plugins/video.php'],
+    ['Facebook share', 'https://www.facebook.com/share/v/abc123/?mibextid=example', 'Facebook video player: Embed test', 'https://www.facebook.com/plugins/video.php'],
+  ])('embeds %s project videos', (_, video, title, expectedSrc) => {
+    render(<ProjectModal project={{ ...demoProjects[0], title: 'Embed test', video }} onClose={() => {}} />)
+    const playerUrl = new URL((screen.getByTitle(title) as HTMLIFrameElement).src)
+    expect(`${playerUrl.origin}${playerUrl.pathname}`).toBe(expectedSrc)
+    if (video.startsWith('https://www.facebook.com/')) {
+      expect(playerUrl.searchParams.get('href')).toBe(video)
+    }
+  })
 })
 
 describe('essential HTML portfolio', () => {
